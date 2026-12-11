@@ -16,11 +16,12 @@ const ERRORES = {
   enlace_no_valido: "El enlace ya no acepta fotos.",
   no_disponible: "El enlace todavía no está activo.",
   red: "Sin conexión. Reintenta.",
+  lento: "Conexión lenta. Reintenta con mejor cobertura o wifi.",
   servidor: "Error del servidor. Reintenta.",
 };
 
 // Errores que no se arreglan reintentando la misma foto.
-const REINTENTABLE = new Set(["red", "servidor"]);
+const REINTENTABLE = new Set(["red", "lento", "servidor"]);
 const pendiente = (f) => f.estado === "espera" || (f.estado === "error" && REINTENTABLE.has(f.error));
 
 const $ = (id) => document.getElementById(id);
