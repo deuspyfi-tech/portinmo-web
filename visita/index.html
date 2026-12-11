@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u6BFPEIOQLfQsuw9vPbYrngzjNm/fSzouDMDRTL8D0M=' 'sha256-txLaO6cl7uay69fFBEsJp42eReAwdjCRIm2Mu6BYKQk=' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://cdn.jsdelivr.net; img-src https://cwevyoinkljihuucicon.supabase.co blob: data:; connect-src https://cwevyoinkljihuucicon.supabase.co; worker-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Visita virtual</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5.15.1/index.css" integrity="sha384-MUDeJzy/kC226Woqun+4AUOuTd2QGFrYMHmm6uvnycL6knrocU41aC9R4GmCBwyn" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/markers-plugin@5.15.1/index.css" integrity="sha384-e9IDkzq93IfCUB0ypp3Yu7ODYsq12yr6YbV53mQvd6rvwl+R6Ty5Nmt9X7fGsT3P" crossorigin="anonymous">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+  #visor { position: absolute; inset: 0; }
+  #cabecera { position: absolute; top: 0; left: 0; right: 0; z-index: 10; padding: calc(10px + env(safe-area-inset-top)) 14px 18px;
+    background: linear-gradient(rgba(0,0,0,.55), transparent); color: #fff; pointer-events: none; }
+  #cabecera h1 { margin: 0; font-size: 17px; font-weight: 700; }
+  #cabecera p { margin: 2px 0 0; font-size: 13px; opacity: .85; }
+  #piezas { position: absolute; left: 0; right: 0; bottom: calc(48px + env(safe-area-inset-bottom)); z-index: 10;
+    display: flex; gap: 8px; overflow-x: auto; padding: 8px 12px; scrollbar-width: none; }
+  #piezas::-webkit-scrollbar { display: none; }
+  #piezas button { flex: none; border: 0; border-radius: 999px; padding: 9px 14px; font-size: 14px; font-weight: 600;
+    background: rgba(20,26,43,.72); color: #fff; }
+  #piezas button[aria-current="true"] { background: #1f4fe0; }
+  #ia { position: absolute; z-index: 10; right: 12px; top: calc(62px + env(safe-area-inset-top)); display: none;
+    padding: 5px 9px; border-radius: 8px; background: rgba(20,26,43,.8); color: #fff; font-size: 12px; }
+  #mensaje { position: absolute; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center;
+    padding: 24px; text-align: center; color: #fff; font-size: 16px; background: #141a2b; }
+  .enlace { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+  .enlace span:first-child { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.92);
+    box-shadow: 0 2px 8px rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center;
+    color: #1f4fe0; font-size: 24px; font-weight: 700; }
+  .enlace span:last-child { padding: 4px 8px; border-radius: 8px; background: rgba(20,26,43,.8); color: #fff; font-size: 13px; white-space: nowrap; }
+  .info { width: 30px; height: 30px; border-radius: 50%; background: #ff6a4d; color: #fff; display: flex;
+    align-items: center; justify-content: center; font-weight: 700; font-size: 17px; box-shadow: 0 2px 8px rgba(0,0,0,.4); cursor: pointer; }
+  .psv-tooltip-content { white-space: pre-wrap; }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js","@photo-sphere-viewer/core":"https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5.15.1/index.module.js","@photo-sphere-viewer/markers-plugin":"https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/markers-plugin@5.15.1/index.module.js"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js":"sha384-Ecdwhw2t8c3nTR0hkEDZbwj+5rkKqzJ376RCQN2x1uofujOCuW/EvGg3BQzE7TS6","https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.core.js":"sha384-tfsIoyn3ACQbjob5Sw0zEGbcRscYZPCUEypq6YYs/TKQlq7Yg9jILDm/oZnfpq3D","https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5.15.1/index.module.js":"sha384-hZQgapgsS+zAk2AwifABW1X8MfLIb43CN5l3MxVMHYiTMy7yHpaEp3AtbbhMpHkO","https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/markers-plugin@5.15.1/index.module.js":"sha384-OnJv8ez0h1/26CZEb/PlPn7vImD4uEi4mRSzp8/WUKS5XMmZkbfW3LX/b/qN35Ly"}}</script>
+</head>
+<body>
+<div id="visor"></div>
+<div id="cabecera"><h1 id="titulo"></h1><p id="subtitulo"></p></div>
+<div id="ia">Imagen modificada con IA</div>
+<nav id="piezas" aria-label="Estancias"></nav>
+<div id="mensaje" role="status"></div>
+<script type="module">
+const CONFIG = {"modo":"publica","funcion":"https://cwevyoinkljihuucicon.supabase.co/functions/v1/visita-publica"};
+const enApp = CONFIG.modo === "app";
+const avisar = (m) => { if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(JSON.stringify(m)); };
+const $ = (id) => document.getElementById(id);
+const mensaje = (texto) => { $("mensaje").textContent = texto; $("mensaje").style.display = texto ? "flex" : "none"; };
+window.addEventListener("error", (e) => avisar({ tipo: "error", mensaje: String(e.message || e) }));
+
+let Viewer, MarkersPlugin;
+try {
+  ({ Viewer } = await import("@photo-sphere-viewer/core"));
+  ({ MarkersPlugin } = await import("@photo-sphere-viewer/markers-plugin"));
+} catch (e) {
+  mensaje("No se pudo cargar el visor. Comprueba la conexión y vuelve a intentarlo.");
+  avisar({ tipo: "error", mensaje: "carga del visor" });
+  throw e;
+}
+
+const grados = (rad) => { let d = (rad * 180) / Math.PI; d = ((d + 180) % 360 + 360) % 360 - 180; return Math.round(d * 10) / 10; };
+const pos = (yaw, pitch) => ({ yaw: yaw + "deg", pitch: pitch + "deg" });
+// Photo partielle (panorama de téléphone) : placée au centre d'une sphère complète.
+const panoData = (g) => (img) => {
+  const ancho = img.naturalWidth || img.width, alto = img.naturalHeight || img.height;
+  const total = Math.round((ancho * 360) / g);
+  const totalAlto = Math.max(Math.round(total / 2), alto);
+  return { fullWidth: total, fullHeight: totalAlto, croppedWidth: ancho, croppedHeight: alto,
+           croppedX: Math.round((total - ancho) / 2), croppedY: Math.round((totalAlto - alto) / 2) };
+};
+
+let datos = null, actual = null, urlActual = null, editando = false, visor = null, marcas = null;
+const escena = (id) => datos && datos.escenas.find((e) => e.id === id);
+
+// Textes posés avec textContent : un nom ou une note ne peut pas injecter de HTML.
+function marcadores(e) {
+  return e.puntos.flatMap((p) => {
+    const el = document.createElement("div");
+    if (p.tipo === "enlace") {
+      const destino = escena(p.destino);
+      if (!destino) return [];
+      el.className = "enlace";
+      const flecha = document.createElement("span"); flecha.textContent = "↑";
+      const nombre = document.createElement("span"); nombre.textContent = destino.nombre;
+      el.append(flecha, nombre);
+      return [{ id: p.id, position: pos(p.yaw, p.pitch), element: el, anchor: "center center", data: { punto: p } }];
+    }
+    el.className = "info"; el.textContent = "i";
+    const texto = document.createElement("div"); texto.textContent = p.texto;
+    return [{ id: p.id, position: pos(p.yaw, p.pitch), element: el, anchor: "center center",
+              tooltip: { content: texto.innerHTML, trigger: "click" }, data: { punto: p } }];
+  });
+}
+
+function barra() {
+  const nav = $("piezas");
+  nav.replaceChildren(...datos.escenas.map((e) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = e.nombre;
+    b.setAttribute("aria-current", String(e.id === actual));
+    b.addEventListener("click", () => irA(e.id));
+    return b;
+  }));
+  nav.style.display = datos.escenas.length > 1 ? "flex" : "none";
+}
+
+async function irA(id, conservarVista) {
+  const e = escena(id);
+  if (!e) return;
+  const vista = conservarVista && visor && actual === id ? visor.getPosition() : null;
+  const misma = vista && urlActual === e.url; // simple mise à jour des points
+  actual = id;
+  urlActual = e.url;
+  barra();
+  $("ia").style.display = e.ia ? "block" : "none";
+  if (!visor) {
+    visor = new Viewer({
+      container: $("visor"), panorama: e.url, panoData: panoData(e.grados),
+      defaultYaw: e.yaw + "deg", defaultPitch: e.pitch + "deg",
+      navbar: ["zoom", "fullscreen"],
+      lang: { zoomIn: "Acercar", zoomOut: "Alejar", fullscreen: "Pantalla completa", loadError: "No se pudo cargar la imagen" },
+      loadingTxt: "Cargando…",
+      plugins: [[MarkersPlugin, { markers: [] }]],
+    });
+    marcas = visor.getPlugin(MarkersPlugin);
+    marcas.addEventListener("select-marker", ({ marker }) => {
+      const p = marker.data && marker.data.punto;
+      if (!p) return;
+      if (editando) avisar({ tipo: "punto", escena: actual, id: p.id });
+      else if (p.tipo === "enlace") irA(p.destino);
+    });
+    visor.addEventListener("click", ({ data }) => {
+      if (editando && !data.rightclick) avisar({ tipo: "clic", escena: actual, yaw: grados(data.yaw), pitch: grados(data.pitch) });
+    });
+    await new Promise((ok) => visor.addEventListener("ready", ok, { once: true }));
+  } else if (!misma) {
+    await visor.setPanorama(e.url, { panoData: panoData(e.grados), position: vista || pos(e.yaw, e.pitch), transition: !vista });
+  }
+  if (actual !== id) return; // une autre pièce demandée entre-temps
+  marcas.setMarkers(marcadores(e));
+  avisar({ tipo: "escena", id });
+}
+
+function cargar(nuevos, id) {
+  datos = nuevos;
+  $("titulo").textContent = datos.titulo || "";
+  $("subtitulo").textContent = [datos.subtitulo, datos.agencia].filter(Boolean).join(" · ");
+  if (!datos.escenas.length) { mensaje("Esta visita todavía no tiene estancias."); return; }
+  mensaje("");
+  const destino = (id && escena(id) && id) || (escena(actual) && actual) || (escena(datos.inicial) && datos.inicial) || datos.escenas[0].id;
+  return irA(destino, true);
+}
+
+if (enApp) {
+  window.portinmo = {
+    cargar, irA,
+    editar: (si) => { editando = !!si; },
+    posicion: () => { if (visor) { const p = visor.getPosition(); avisar({ tipo: "posicion", escena: actual, yaw: grados(p.yaw), pitch: grados(p.pitch) }); } },
+  };
+  avisar({ tipo: "lista" });
+} else {
+  // Le lien est après « # » : jamais envoyé au serveur de la page ni dans un en-tête Referer.
+  const token = location.hash.slice(1);
+  if (!/^[0-9a-f]{64}$/.test(token)) {
+    mensaje("Enlace no válido.");
+  } else {
+    mensaje("Cargando visita…");
+    try {
+      // Jeton en en-tête, pas dans l'adresse : il ne reste pas dans les journaux.
+      const r = await fetch(CONFIG.funcion, { cache: "no-store", headers: { "X-Visita": token } });
+      if (r.status === 404) mensaje("Esta visita ya no está disponible.");
+      else if (!r.ok) mensaje("No se pudo cargar la visita. Inténtalo más tarde.");
+      else {
+        const d = await r.json();
+        document.title = d.titulo ? d.titulo + " · Visita virtual" : "Visita virtual";
+        await cargar(d);
+      }
+    } catch {
+      mensaje("No se pudo cargar la visita. Comprueba la conexión.");
+    }
+  }
+}
+</script>
+</body>
+</html>
