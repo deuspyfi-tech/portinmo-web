@@ -1,6 +1,7 @@
 // Página del fotógrafo: elige fotos, se convierten en JPEG (máx. 4096 px, sin
 // datos GPS) y se envían una a una a la función « fotografo » con el código del
-// enlace. El código va tras « # »: el navegador no lo manda en las cabeceras.
+// enlace. El código va tras « # » (el navegador no lo envía) y viaja en la
+// cabecera X-Enlace, nunca en la dirección, para no quedar en los registros.
 "use strict";
 
 const LADO_MAX = 4096;
@@ -13,6 +14,7 @@ const ERRORES = {
   demasiado_grande: "Foto demasiado pesada.",
   tamano: "Foto demasiado pequeña (mín. 600 px).",
   enlace_no_valido: "El enlace ya no acepta fotos.",
+  no_disponible: "El enlace todavía no está activo.",
   red: "Sin conexión. Reintenta.",
   servidor: "Error del servidor. Reintenta.",
 };
@@ -23,7 +25,7 @@ const pendiente = (f) => f.estado === "espera" || (f.estado === "error" && REINT
 
 const $ = (id) => document.getElementById(id);
 const token = location.hash.slice(1);
-const base = `${window.PORTINMO.funciones}/fotografo/${token}`;
+const base = `${window.PORTINMO.funciones}/fotografo`;
 
 let restantes = 0;
 let cerrado = false;
@@ -36,7 +38,8 @@ function mostrar(id) {
 async function iniciar() {
   if (!/^[0-9a-f]{64}$/.test(token)) return mostrar("invalido");
   try {
-    const r = await fetch(base, { cache: "no-store" });
+    const r = await fetch(base, { cache: "no-store", headers: { "x-enlace": token } });
+    if (r.status === 503) $("motivo").textContent = "Este enlace todavía no está activo. Inténtalo de nuevo más tarde.";
     if (!r.ok) return mostrar("invalido");
     const d = await r.json();
     restantes = d.restantes;
@@ -122,7 +125,7 @@ async function enviarUna(f) {
     pintar();
     let r;
     try {
-      r = await fetch(base, { method: "POST", headers: { "content-type": "image/jpeg" }, body: jpeg });
+      r = await fetch(base, { method: "POST", headers: { "content-type": "image/jpeg", "x-enlace": token }, body: jpeg });
     } catch {
       throw new Error("red");
     }
@@ -131,7 +134,7 @@ async function enviarUna(f) {
       return;
     }
     const d = await r.json().catch(() => ({}));
-    if (r.status === 404) cerrado = true;
+    if (r.status === 404 || r.status === 503) cerrado = true;
     throw new Error(d.error ?? "servidor");
   } catch (e) {
     f.estado = "error";

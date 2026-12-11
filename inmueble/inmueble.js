@@ -120,7 +120,7 @@ function pintar(d) {
 async function iniciar() {
   if (!/^[0-9a-f]{64}$/.test(token)) return mostrar("invalido");
   try {
-    const r = await fetch(`${window.PORTINMO.funciones}/pagina-inmueble/${token}`, { cache: "no-store" });
+    const r = await fetch(`${window.PORTINMO.funciones}/pagina-inmueble`, { cache: "no-store", headers: { "x-enlace": token } });
     if (!r.ok) return mostrar("invalido");
     pintar(await r.json());
   } catch {
