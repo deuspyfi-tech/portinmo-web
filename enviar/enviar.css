@@ -1,0 +1,17 @@
+.zona {
+  display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center;
+  margin-top: 16px; padding: 28px 16px; border: 2px dashed var(--borde); border-radius: 16px;
+  background: var(--superficie); text-align: center; cursor: pointer;
+}
+.zona.encima { border-color: var(--primario); background: var(--primario-suave); }
+.zona input { display: none; }
+.zona strong { color: var(--primario); font-size: 18px; }
+.fila { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.barra { height: 8px; background: var(--fondo); border-radius: 99px; margin: 14px 0 4px; overflow: hidden; }
+.barra div { height: 100%; width: 0; background: var(--primario); transition: width .2s; }
+ul { list-style: none; margin: 8px 0 0; padding: 0; }
+li { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--borde); font-size: 14px; }
+li img { width: 56px; height: 42px; object-fit: cover; border-radius: 6px; background: var(--fondo); }
+li .nombre { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+li .estado { font-weight: 600; white-space: nowrap; }
+li button { border: 0; background: none; color: var(--primario); font: inherit; font-weight: 700; cursor: pointer; }

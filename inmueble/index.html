@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.supabase.co; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+  <title>Inmueble</title>
+  <link rel="stylesheet" href="../estilo.css">
+  <link rel="stylesheet" href="inmueble.css">
+</head>
+<body>
+<main>
+  <section id="cargando" class="tarjeta">Cargando…</section>
+  <section id="invalido" class="tarjeta oculto">
+    <h1>Inmueble no disponible</h1>
+    <p class="suave">Este anuncio ya no está publicado. Ponte en contacto con la agencia.</p>
+  </section>
+
+  <article id="ficha" class="oculto">
+    <header class="agencia">
+      <img id="logo" alt="" class="oculto">
+      <strong id="agencia"></strong>
+    </header>
+    <div class="galeria" id="galeria"></div>
+    <p class="vendido oculto" id="vendido">Vendido</p>
+    <h1 id="titulo"></h1>
+    <p class="suave" id="lugar"></p>
+    <p class="precio" id="precio"></p>
+    <ul class="cifras" id="cifras"></ul>
+    <div class="tarjeta oculto" id="bloque-descripcion">
+      <div class="idiomas oculto" id="idiomas">
+        <button data-idioma="es" class="activo">Español</button>
+        <button data-idioma="en">English</button>
+      </div>
+      <p id="descripcion"></p>
+    </div>
+    <ul class="extras" id="extras"></ul>
+    <p class="suave" id="energia"></p>
+    <div class="contacto" id="contacto"></div>
+    <p class="suave pequena" id="aviso-ia"></p>
+  </article>
+</main>
+<script src="../config.js"></script>
+<script src="inmueble.js"></script>
+</body>
+</html>

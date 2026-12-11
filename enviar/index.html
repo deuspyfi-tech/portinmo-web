@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+  <title>Enviar fotos · Portinmo</title>
+  <link rel="stylesheet" href="../estilo.css">
+  <link rel="stylesheet" href="enviar.css">
+</head>
+<body>
+<main>
+  <div class="marca">Portinmo</div>
+
+  <section id="cargando" class="tarjeta">Comprobando el enlace…</section>
+
+  <section id="invalido" class="tarjeta oculto">
+    <h1>Enlace no disponible</h1>
+    <p class="suave">Este enlace ha caducado, se ha cerrado o ya ha recibido todas las fotos previstas. Pide uno nuevo a la agencia.</p>
+  </section>
+
+  <section id="formulario" class="oculto">
+    <h1 id="titulo"></h1>
+    <p class="suave" id="subtitulo"></p>
+
+    <label class="zona" id="zona" for="archivos">
+      <input id="archivos" type="file" accept="image/jpeg,image/png,image/heic,image/heif,image/webp" multiple>
+      <strong>Elegir fotos</strong>
+      <span class="suave pequena">o arrástralas aquí · JPEG o PNG · se envían en alta calidad (máx. 4096 px)</span>
+    </label>
+
+    <div class="tarjeta">
+      <div class="fila">
+        <strong id="resumen">Ninguna foto elegida</strong>
+        <button class="boton" id="enviar" disabled>Enviar fotos</button>
+      </div>
+      <div class="barra"><div id="progreso"></div></div>
+      <ul id="lista"></ul>
+    </div>
+
+    <p class="suave pequena">Las fotos van directamente a la agencia, en un espacio privado. Se eliminan los datos de ubicación (GPS) antes del envío. No cierres esta página hasta que termine.</p>
+  </section>
+</main>
+<script src="../config.js"></script>
+<script src="enviar.js"></script>
+</body>
+</html>

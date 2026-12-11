@@ -1,0 +1,19 @@
+.agencia { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.agencia img { height: 40px; max-width: 140px; object-fit: contain; }
+.galeria { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 16px; }
+.galeria figure { position: relative; margin: 0; flex: 0 0 100%; scroll-snap-align: center; }
+.galeria img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; display: block; background: var(--borde); }
+.galeria figcaption {
+  position: absolute; left: 8px; bottom: 8px; font-size: 12px; font-weight: 600;
+  background: rgba(10, 14, 30, .7); color: #fff; padding: 3px 8px; border-radius: 99px;
+}
+.vendido { display: inline-block; background: var(--error); color: #fff; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
+.precio { font-size: 28px; font-weight: 800; margin: 4px 0; }
+.cifras, .extras { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cifras li, .extras li { background: var(--superficie); border: 1px solid var(--borde); border-radius: 99px; padding: 6px 12px; font-size: 14px; }
+#descripcion { white-space: pre-line; margin: 0; }
+.idiomas { display: flex; gap: 8px; margin-bottom: 10px; }
+.idiomas button { border: 1px solid var(--borde); background: var(--superficie); border-radius: 99px; padding: 6px 12px; font: inherit; cursor: pointer; }
+.idiomas button.activo { background: var(--primario); border-color: var(--primario); color: #fff; }
+.contacto { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+.contacto .boton { flex: 1 1 140px; }
