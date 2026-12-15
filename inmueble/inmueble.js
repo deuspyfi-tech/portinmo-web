@@ -114,6 +114,10 @@ function pintar(d) {
   const web = d.agencia.web && webSegura(d.agencia.web);
   if (web) $("contacto").append(enlace("Web", web, true));
 
+  // Formulaire de demande : pas pour un bien vendu ou retiré (« formulario »
+  // absent d'une ancienne version de la fonction : seulement « vendido »).
+  if (d.formulario ?? !d.vendido) prepararDemanda(d.agencia, token);
+
   mostrar("ficha");
 }
 

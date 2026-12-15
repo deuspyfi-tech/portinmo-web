@@ -30,6 +30,23 @@
     <p class="suave" id="lugar"></p>
     <p class="precio" id="precio"></p>
     <ul class="cifras" id="cifras"></ul>
+    <section class="tarjeta oculto" id="demanda">
+      <h2>¿Te interesa? Te llamamos</h2>
+      <form id="form-demanda" novalidate>
+        <label>Nombre<input name="nombre" maxlength="120" autocomplete="name" required></label>
+        <label>Teléfono<input name="telefono" type="tel" maxlength="24" autocomplete="tel"></label>
+        <label>E-mail<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+        <label>Mensaje <span class="suave">(opcional)</span><textarea name="mensaje" maxlength="1000" rows="3"></textarea></label>
+        <div class="trampa" aria-hidden="true">
+          <label>No rellenes este campo<input name="web" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <label class="casilla"><input type="checkbox" name="acepta" id="acepta"><span id="acepta-texto"></span></label>
+        <p class="suave pequena" id="info-datos"></p>
+        <p class="error pequena oculto" id="demanda-error" role="alert"></p>
+        <button class="boton" type="submit" id="demanda-enviar">Enviar</button>
+      </form>
+      <p class="ok oculto" id="demanda-ok" role="status">Gracias. Hemos recibido tu mensaje: la agencia se pondrá en contacto contigo.</p>
+    </section>
     <div class="tarjeta oculto" id="bloque-descripcion">
       <div class="idiomas oculto" id="idiomas">
         <button data-idioma="es" class="activo">Español</button>
@@ -44,6 +61,7 @@
   </article>
 </main>
 <script src="../config.js"></script>
+<script src="demanda.js"></script>
 <script src="inmueble.js"></script>
 </body>
 </html>
