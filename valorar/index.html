@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'"
+    />
+    <title>¿Cuánto vale tu piso?</title>
+    <link rel="stylesheet" href="../estilo.css" />
+    <link rel="stylesheet" href="valorar.css" />
+  </head>
+  <body>
+    <main>
+      <section id="cargando" class="tarjeta">Cargando…</section>
+      <section id="invalido" class="tarjeta oculto">
+        <h1>Formulario no disponible</h1>
+        <p class="suave">
+          Este formulario ya no está activo. Ponte en contacto con la agencia.
+        </p>
+      </section>
+
+      <article id="ficha" class="oculto">
+        <header class="agencia">
+          <img id="logo" alt="" class="oculto" />
+          <strong id="agencia"></strong>
+        </header>
+        <h1>¿Cuánto vale tu piso?</h1>
+        <p class="suave">
+          Déjanos los datos de tu vivienda y te llamamos con una estimación
+          orientativa de su precio de venta, sin compromiso.
+        </p>
+        <section class="tarjeta">
+          <form id="form-valorar" novalidate>
+            <label
+              >Dirección de la vivienda<input
+                name="direccion"
+                maxlength="200"
+                autocomplete="street-address"
+                required
+            /></label>
+            <div class="fila">
+              <label
+                >Tipo
+                <select name="tipo">
+                  <option value="piso">Piso</option>
+                  <option value="atico">Ático</option>
+                  <option value="casa">Casa</option>
+                  <option value="duplex">Dúplex</option>
+                  <option value="local">Local</option>
+                  <option value="terreno">Terreno</option>
+                </select>
+              </label>
+              <label
+                >Metros (m²) <span class="suave">(opcional)</span
+                ><input name="superficie" inputmode="decimal" maxlength="8"
+              /></label>
+            </div>
+            <label
+              >Nombre<input
+                name="nombre"
+                maxlength="120"
+                autocomplete="name"
+                required
+            /></label>
+            <label
+              >Teléfono<input
+                name="telefono"
+                type="tel"
+                maxlength="24"
+                autocomplete="tel"
+            /></label>
+            <label
+              >E-mail<input
+                name="email"
+                type="email"
+                maxlength="120"
+                autocomplete="email"
+            /></label>
+            <label
+              >Comentario <span class="suave">(opcional)</span
+              ><textarea name="mensaje" maxlength="1000" rows="3"></textarea>
+            </label>
+            <div class="trampa" aria-hidden="true">
+              <label
+                >No rellenes este campo<input
+                  name="web"
+                  tabindex="-1"
+                  autocomplete="off"
+              /></label>
+            </div>
+            <label class="casilla"
+              ><input type="checkbox" name="acepta" id="acepta" /><span
+                id="acepta-texto"
+              ></span
+            ></label>
+            <p class="suave pequena" id="info-datos"></p>
+            <p class="error pequena oculto" id="valorar-error" role="alert"></p>
+            <button class="boton" type="submit" id="valorar-enviar">
+              Pedir mi valoración
+            </button>
+          </form>
+          <p class="ok oculto" id="valorar-ok" role="status">
+            Gracias. Hemos recibido tu solicitud: la agencia te llamará para
+            darte una estimación.
+          </p>
+        </section>
+        <p class="suave pequena">
+          La estimación es orientativa, sin valor oficial.
+        </p>
+      </article>
+    </main>
+    <script src="../config.js"></script>
+    <script src="valorar.js"></script>
+  </body>
+</html>
